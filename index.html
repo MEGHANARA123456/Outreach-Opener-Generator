@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outreach Opener Generator — The Smarketers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d1117;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid #1e2a3a;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .brand {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #4F8EF7;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #eef2ff;
+      margin-bottom: 0.35rem;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #5a6a8a;
+      margin-bottom: 2rem;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #1e2a3a;
+      margin-bottom: 1.75rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .field:last-of-type { margin-bottom: 0; }
+
+    label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #7a8eae;
+      letter-spacing: 0.05em;
+    }
+
+    input[type="text"], select {
+      background: #0d1117;
+      border: 1px solid #1e2a3a;
+      border-radius: 8px;
+      color: #e2e8f8;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      padding: 10px 14px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="text"]::placeholder { color: #2e3a52; }
+
+    input[type="text"]:focus, select:focus {
+      border-color: #4F8EF7;
+      box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.15);
+    }
+
+    .select-wrap { position: relative; }
+
+    .select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0; height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid #5a6a8a;
+      pointer-events: none;
+    }
+
+    select option { background: #0d1117; color: #e2e8f8; }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      border: 1px solid #1e2a3a;
+      background: #0d1117;
+      color: #5a6a8a;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .badge:hover { border-color: #2e3a52; color: #8a9ab8; }
+
+    .badge.award   { background: #0f1f10; color: #5bc87a; border-color: #1e4a20; }
+    .badge.funding { background: #0d1827; color: #4F8EF7; border-color: #1a3060; }
+    .badge.job     { background: #1e1508; color: #e8a44a; border-color: #4a3010; }
+    .badge.market  { background: #18102a; color: #a57fe0; border-color: #3a1e6a; }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px;
+      background: #4F8EF7;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: background 0.15s, transform 0.1s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn:hover { background: #3a7ae8; }
+    .btn:active { transform: scale(0.99); }
+
+    .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .error {
+      font-size: 12px;
+      color: #e27070;
+      margin-top: 10px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .error.show { display: flex; }
+
+    .output {
+      display: none;
+      margin-top: 1.5rem;
+      background: #0d1117;
+      border: 1px solid #1e2a3a;
+      border-left: 3px solid #4F8EF7;
+      border-radius: 8px;
+      padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+    }
+
+    .output.show { display: block; }
+
+    .output-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #4F8EF7;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .output-text {
+      font-size: 15px;
+      color: #d0daf4;
+      line-height: 1.75;
+    }
+
+    .copy-btn {
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #5a6a8a;
+      background: none;
+      border: 1px solid #1e2a3a;
+      border-radius: 6px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover { color: #a0b0d0; border-color: #2e3a52; }
+    .copy-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 12px;
+      color: #2e3a52;
+    }
+
+    @media (max-width: 480px) {
+      .field-row { grid-template-columns: 1fr; }
+      .card { padding: 1.75rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <p class="brand">The Smarketers</p>
+    <h1>Outreach Opener Generator</h1>
+    <p class="subtitle">Generate a personalized B2B opener in seconds.</p>
+    <hr class="divider" />
+
+    <div class="field-row">
+      <div class="field">
+        <label for="name">Contact Name</label>
+        <input type="text" id="name" placeholder="Sarah Mitchell" />
+      </div>
+      <div class="field">
+        <label for="company">Company Name</label>
+        <input type="text" id="company" placeholder="Kainos Group" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="jobtitle">Job Title</label>
+      <input type="text" id="jobtitle" placeholder="Head of Marketing" />
+    </div>
+
+    <div class="field">
+      <label>Trigger Signal</label>
+      <div class="badges">
+        <span class="badge" data-val="Recently Won an Award" onclick="selectBadge(this)">🏆 Won an Award</span>
+        <span class="badge" data-val="Company Announced New Funding" onclick="selectBadge(this)">💰 New Funding</span>
+        <span class="badge" data-val="Recently Changed Jobs" onclick="selectBadge(this)">🚀 Changed Jobs</span>
+        <span class="badge" data-val="Expanding into a New Market" onclick="selectBadge(this)">🌍 New Market</span>
+      </div>
+      <div class="select-wrap">
+        <select id="signal" onchange="syncBadges(this.value)">
+          <option value="">— select a signal —</option>
+          <option value="Recently Won an Award">Recently Won an Award</option>
+          <option value="Company Announced New Funding">Company Announced New Funding</option>
+          <option value="Recently Changed Jobs">Recently Changed Jobs</option>
+          <option value="Expanding into a New Market">Expanding into a New Market</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn" onclick="generate()">
+      <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Generate Opener
+    </button>
+
+    <div class="error" id="err">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e27070" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Please fill in all fields and select a signal.
+    </div>
+
+    <div class="output" id="output">
+      <div class="output-label" id="output-label">✦ Generated Opener</div>
+      <div class="output-text" id="output-text"></div>
+      <button class="copy-btn" onclick="copyText()">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span id="copy-label">Copy</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">The Smarketers · AI Engineering Intern Assignment</div>
+
+  <script>
+    const badgeClasses = {
+      "Recently Won an Award":          "award",
+      "Company Announced New Funding":  "funding",
+      "Recently Changed Jobs":          "job",
+      "Expanding into a New Market":    "market"
+    };
+
+    const accentColors = {
+      "Recently Won an Award":          "#5bc87a",
+      "Company Announced New Funding":  "#4F8EF7",
+      "Recently Changed Jobs":          "#e8a44a",
+      "Expanding into a New Market":    "#a57fe0"
+    };
+
+    const templates = {
+      "Recently Won an Award": (n, c, t) =>
+        `Congratulations on the recent recognition, ${n}. I wanted to reach out as we've been helping ${t}s at companies like ${c} turn moments like this into real pipeline momentum.`,
+
+      "Company Announced New Funding": (n, c, t) =>
+        `Exciting news on the funding round, ${n} — growth phases like this are exactly when the right go-to-market motion matters most. We've been helping ${t}s at companies like ${c} scale outbound without scaling headcount.`,
+
+      "Recently Changed Jobs": (n, c, t) =>
+        `Congrats on the new role at ${c}, ${n}. Many ${t}s we work with find the first 90 days the best window to put a high-impact outreach system in place — happy to share what's been working.`,
+
+      "Expanding into a New Market": (n, c, t) =>
+        `Expanding into a new market is a bold move, ${n}, and timing the outreach right makes all the difference. We've helped ${t}s at companies like ${c} build pipeline in new geos without starting from zero.`
+    };
+
+    function selectBadge(el) {
+      document.querySelectorAll('.badge').forEach(b => b.className = 'badge');
+      const val = el.dataset.val;
+      el.classList.add(badgeClasses[val]);
+      document.getElementById('signal').value = val;
+    }
+
+    function syncBadges(val) {
+      document.querySelectorAll('.badge').forEach(b => {
+        b.className = 'badge';
+        if (b.dataset.val === val) b.classList.add(badgeClasses[val]);
+      });
+    }
+
+    function generate() {
+      const name    = document.getElementById('name').value.trim();
+      const company = document.getElementById('company').value.trim();
+      const title   = document.getElementById('jobtitle').value.trim();
+      const signal  = document.getElementById('signal').value;
+      const err     = document.getElementById('err');
+      const out     = document.getElementById('output');
+      const outText = document.getElementById('output-text');
+      const outLabel = document.getElementById('output-label');
+
+      if (!name || !company || !title || !signal) {
+        err.classList.add('show');
+        out.classList.remove('show');
+        return;
+      }
+
+      err.classList.remove('show');
+      outText.textContent = templates[signal](name, company, title);
+      out.style.borderLeftColor = accentColors[signal];
+      outLabel.style.color = accentColors[signal];
+      out.classList.add('show');
+      document.getElementById('copy-label').textContent = 'Copy';
+    }
+
+    function copyText() {
+      const text = document.getElementById('output-text').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('copy-label').textContent = 'Copied!';
+        setTimeout(() => document.getElementById('copy-label').textContent = 'Copy', 2000);
+      });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') generate();
+    });
+  </script>
+
+</body>
+</html>
